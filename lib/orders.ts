@@ -33,7 +33,10 @@ export function getOrder(id: string): Order | undefined {
 }
 
 export function getOrderByMisticId(misticId: string): Order | undefined {
-  for (const order of orders.values()) {
+  // Array.from evita erro de downlevelIteration no target ES5 do Next
+  const list = Array.from(orders.values());
+  for (let i = 0; i < list.length; i++) {
+    const order = list[i];
     if (order.misticTransactionId === misticId || order.id === misticId) {
       return order;
     }
