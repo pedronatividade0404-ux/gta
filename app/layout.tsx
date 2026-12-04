@@ -1,20 +1,5 @@
 import type { Metadata } from 'next';
-import { Unbounded, DM_Sans } from 'next/font/google';
 import './globals.css';
-
-const display = Unbounded({
-  subsets: ['latin'],
-  weight: ['500', '700', '900'],
-  variable: '--font-display',
-  display: 'swap',
-});
-
-const body = DM_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '700'],
-  variable: '--font-body',
-  display: 'swap',
-});
 
 export const metadata: Metadata = {
   title: 'GTA VI - Códigos Digitais | Xbox & PS5',
@@ -28,7 +13,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="pt-BR" className={`${display.variable} ${body.variable}`}>
+    <html lang="pt-BR">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Unbounded:wght@500;700;900&display=swap"
+        />
+      </head>
       <body>{children}</body>
     </html>
   );
